@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>User Dashboard</title>
+
+  <link rel="stylesheet"
+  href="css/style.css">
+
+</head>
+
+<body>
+
+  <aside class="sidebar">
+
+    <h2>User Panel</h2>
+
+    <ul>
+
+      <li onclick="showSection('dashboard')">
+        Dashboard
+      </li>
+
+      <li onclick="showSection('submitTicket')">
+        Submit Ticket
+      </li>
+
+      <li onclick="showSection('trackTicket')">
+        My Tickets
+      </li>
+
+      <li onclick="showSection('feedbackSection')">
+        Feedback
+      </li>
+
+      <li onclick="logout()">
+        Logout
+      </li>
+
+    </ul>
+
+  </aside>
+
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section
+      id="dashboard"
+      class="content active">
+
+      <h1>User Dashboard</h1>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <h3>Total Tickets</h3>
+
+          <p id="ticketCount">0</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Pending</h3>
+
+          <p id="pendingCount">0</p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>Resolved</h3>
+
+          <p id="resolvedCount">0</p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SUBMIT -->
+    <section
+      id="submitTicket"
+      class="content">
+
+      <h1>Submit Ticket</h1>
+
+      <form id="ticketForm">
+
+        <input
+          type="text"
+          id="subject"
+          placeholder="Subject"
+          required>
+
+        <select id="priority">
+
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+
+        </select>
+
+        <textarea
+          id="issue"
+          placeholder="Describe Issue">
+        </textarea>
+
+        <button type="submit">
+
+          Submit Ticket
+
+        </button>
+
+      </form>
+
+    </section>
+
+    <!-- TRACK -->
+    <section
+      id="trackTicket"
+      class="content">
+
+      <h1>My Tickets</h1>
+
+      <div id="ticketList"></div>
+
+    </section>
+
+    <!-- FEEDBACK -->
+    <section
+      id="feedbackSection"
+      class="content">
+
+      <h1>Feedback</h1>
+
+      <textarea
+        id="feedbackText"
+        placeholder="Send Feedback">
+      </textarea>
+
+      <button
+        type="button"
+        onclick="submitFeedback()">
+
+        Submit Feedback
+
+      </button>
+
+      <div id="feedbackList"></div>
+
+    </section>
+
+  </main>
+
+  <script src="ui.js"></script>
+  <script src="auth.js"></script>
+  <script src="tickets.js"></script>
+  <script src="feedback.js"></script>
+  <script src="user.js"></script>
+
+</body>
+</html>
